@@ -10,33 +10,43 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ProjectsSpanishTutorRouteImport } from './routes/projects.spanish-tutor'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProjectsSpanishTutorRoute = ProjectsSpanishTutorRouteImport.update({
+  id: '/projects/spanish-tutor',
+  path: '/projects/spanish-tutor',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/projects/spanish-tutor': typeof ProjectsSpanishTutorRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/projects/spanish-tutor': typeof ProjectsSpanishTutorRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/projects/spanish-tutor': typeof ProjectsSpanishTutorRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/projects/spanish-tutor'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/projects/spanish-tutor'
+  id: '__root__' | '/' | '/projects/spanish-tutor'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ProjectsSpanishTutorRoute: typeof ProjectsSpanishTutorRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +58,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/projects/spanish-tutor': {
+      id: '/projects/spanish-tutor'
+      path: '/projects/spanish-tutor'
+      fullPath: '/projects/spanish-tutor'
+      preLoaderRoute: typeof ProjectsSpanishTutorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ProjectsSpanishTutorRoute: ProjectsSpanishTutorRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
