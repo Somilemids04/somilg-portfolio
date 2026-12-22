@@ -13,10 +13,10 @@ export const profile = {
 };
 
 export const links = {
-  github: "",
-  linkedin: "",
-  resume: "",
-  credential: "",
+  github: "https://github.com/Somilemids04",
+  linkedin: "https://www.linkedin.com/in/somil-gupta-5a9865291/",
+  resume: "https://drive.google.com/file/d/1ZmlaFcBhv7j_g4G-BbDu10FpKgD99Tn3/view",
+  credential: "https://credentials.databricks.com/83d602eb-7bf6-4e50-8844-dbf26aeb44a1#acc.rH9DzY3o",
 };
 
 export const navItems = [
