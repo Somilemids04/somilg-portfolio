@@ -202,7 +202,7 @@ export const tutor = {
     "Prompt engineering",
     "Stateful session design",
   ],
-  github: "",
+  github: "https://github.com/Somilemids04/Spanish-Tutor",
   demo: "",
 };
 
