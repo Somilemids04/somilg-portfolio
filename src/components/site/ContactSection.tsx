@@ -5,8 +5,9 @@ import { useState, type FormEvent } from "react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { contactSchema } from "@/lib/contact";
+import { contactSchema, type ContactInput } from "@/lib/contact";
 import { sendContactMessage } from "@/lib/contact.functions";
+import { sendViaEmailJs } from "@/lib/emailjs";
 import { links, profile } from "@/lib/site-content";
 
 import { ExternalBracket, Marker, Reveal } from "./primitives";
@@ -21,7 +22,15 @@ export function ContactSection() {
   const [sent, setSent] = useState(false);
   const send = useServerFn(sendContactMessage);
   const mutation = useMutation({
-    mutationFn: send,
+    // Saves the message, then also emails it through EmailJS. A filled hidden field is a bot: saved, not emailed.
+    mutationFn: async (input: ContactInput) => {
+      const res = await send({ data: input });
+      if (res.ok && !input.trap) {
+        // The message is already saved, so an EmailJS failure does not lose it.
+        await sendViaEmailJs(input).catch((err: unknown) => console.error("EmailJS send failed", err));
+      }
+      return res;
+    },
     onSuccess: (res) => {
       if (res.ok) {
         setSent(true);
@@ -44,7 +53,7 @@ export function ContactSection() {
       return;
     }
     setErrors({});
-    mutation.mutate({ data: parsed.data });
+    mutation.mutate(parsed.data);
   };
 
   const set = (key: Field | "trap") => (e: { target: { value: string } }) =>
