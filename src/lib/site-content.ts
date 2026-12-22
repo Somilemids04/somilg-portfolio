@@ -31,7 +31,7 @@ export const navItems = [
 export const stats = [
   { prefix: "~", value: 2, suffix: "", label: "Years experience" },
   { prefix: "", value: 10, suffix: "M+", label: "Records processed" },
-  { prefix: "", value: 70, suffix: "%", label: "Less manual pipeline setup" },
+  { prefix: "", value: 70, suffix: "%", label: "LESS MANUAL PIPELINE SETUP" },
   { prefix: "", value: 60, suffix: "%", label: "Less ETL dev effort" },
 ] as const;
 
